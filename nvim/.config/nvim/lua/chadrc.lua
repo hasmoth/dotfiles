@@ -1,55 +1,84 @@
--- This file needs to have same structure as nvconfig.lua 
+-- This file needs to have same structure as nvconfig.lua
 -- https://github.com/NvChad/ui/blob/v2.5/lua/nvconfig.lua
 
 ---@type ChadrcConfig
 local M = {}
 
 M.ui = {
-    statusline = {
-        theme = "minimal",
-        separator_style = "block"
-    }
+  statusline = {
+    theme = "minimal",
+    separator_style = "block",
+  },
 }
 
 M.base46 = {
-    theme = "rosepine",
-    hl_override = {
-        ["NvimTreeCursorLine"] = { bg = "#383D4E" },
-    --     ["@comment"] = { fg = "#539343" },
-    --     ["@string"] = { fg = "#ce8f6a" },
-    --     ["@keyword.repeat"] = { fg = "#d8a0df" },
-    --     ["@keyword.conditional"] = { fg = "#d8a0df" },
-    --     ["@attribute"] = { fg = "#d8a0df" },
-    --     ["@keyword"] = { fg = "#d8a0df" },
-    --     ["@keyword.function"] = { fg = "#569cd6" },
-    --     Boolean = { fg = "#569cd6" },
-    --     ["@constant.builtin"] = { fg = "#569cd6" },
-    --     ["@character"] = { fg = "#9cdcfe" },
-    --     ["@function"] = { fg = "#dcdcaa"},
-    --     ["@function.call"] = { fg = "#dcdcaa"},
-    --     ["@function.method"] = { fg = "#dcdcaa"},
-    --     ["@function.method.call"] = { fg = "#dcdcaa" },
-    --     ["@number"] = { fg = "#a7cb96" },
-    --     ["@module"] = { fg = "#45c6b0" },
-    --     ["@type"] = { fg = "#45c6b0" },
-    --     Type = { fg = "#45c6b0"},
-    --     ["@type.builtin"] = { fg = "#45c6b0" },
-    --     ["@punctuation.bracket"] = { fg = "#afb2a0" },
-    --     ["@punctuation.delimiter"] = { fg = "#afb2a0" },
-    --     ["@variable"] = { fg = "#9cdcfe" },
-    --     ["@variable.parameter"] = { fg = "#9a9a9a" },
-    --     ["@variable.member"] = { fg = "white" },
-    --     ["@property"] = { fg = "#9cdcfe" },
-    },
+  theme = "rosepine",
+  hl_override = {
+    ["NvimTreeCursorLine"] = { bg = "#383D4E" },
+    ["@comment.todo"] = { fg = "#ff6600" },
+    ["@comment.fixit"] = { fg = "#ff0000" },
+    ["@comment.note"] = { fg = "#00ccff" },
+  },
+  hl_add = {
+    -- PYTHON HIGHLIGHTS
+    -- Keywords: def, class, return, if, else, import
+    ["@keyword.python"] = { fg = "#C586C0" },
+    ["@keyword.function.python"] = { fg = "#C586C0" },
+    ["@keyword.return.python"] = { fg = "#C586C0" },
+    ["@keyword.conditional.python"] = { fg = "#C586C0" },
+    ["@keyword.repeat.python"] = { fg = "#C586C0" },
+    ["@keyword.exception.python"] = { fg = "#C586C0" },
+    ["@keyword.import.python"] = { fg = "#C586C0" },
+    ["@keyword.operator.python"] = { fg = "#569CD6" },
+
+    -- Functions
+    ["@function.python"] = { fg = "#DCDCAA" },
+    ["@function.call.python"] = { fg = "#DCDCAA" },
+    ["@function.builtin.python"] = { fg = "#DCDCAA" },
+    ["@function.method.python"] = { fg = "#DCDCAA" },
+
+    -- Classes and types
+    ["@type.python"] = { fg = "#4EC9B0" },
+    ["@type.builtin.python"] = { fg = "#4EC9B0" },
+    ["@constructor.python"] = { fg = "#4EC9B0" },
+
+    -- Variables
+    ["@variable.member.python"] = { fg = "#7CDCFE" },
+    ["@variable.python"] = { fg = "#D4D4D4" },
+    ["@variable.parameter.python"] = { fg = "#9CDCFE", italic = true },
+    ["@variable.builtin.python"] = { fg = "#569CD6" },
+
+    -- Strings
+    ["@string.python"] = { fg = "#CE9178" },
+    ["@string.documentation.python"] = { fg = "#6A9955", italic = true },
+    ["@string.escape.python"] = { fg = "#D7BA7D" },
+
+    -- Constants
+    ["@constant.python"] = { fg = "#4FC1FF" },
+    ["@constant.builtin.python"] = { fg = "#569CD6" },
+    ["@boolean.python"] = { fg = "#569CD6" },
+    ["@number.python"] = { fg = "#B5CEA8" },
+    ["@float.python"] = { fg = "#B5CEA8" },
+
+    -- Comments
+    ["@comment.python"] = { fg = "#6A9955", italic = true },
+
+    -- Operators
+    ["@operator.python"] = { fg = "#D4D4D4" },
+
+    -- Punctuation
+    ["@punctuation.bracket.python"] = { fg = "#D4D4D4" },
+    ["@punctuation.delimiter.python"] = { fg = "#D4D4D4" },
+  },
 }
 
 M.lspconfig = {
   ["gr"] = {
-      function()
-        vim.lsp.buf.references()
-      end,
-      "   lsp references",
-    },
+    function()
+      vim.lsp.buf.references()
+    end,
+    "   lsp references",
+  },
 }
 
 return M
