@@ -2,13 +2,14 @@ local options = {
   log_level = vim.log.levels.DEBUG,
   formatters_by_ft = {
     lua = { "stylua" },
-    cpp = { "clang-format" } -- this calls the system clang-format
+    cpp = { "clang-format" }, -- this calls the system clang-format
+    python = { "ruff_fix", "ruff_format", "ruff_organize_imports" },
     -- css = { "prettier" },
     -- html = { "prettier" },
   },
   formatters = {
     clang_format = {
-        prepend_args = { "--style=WebKit" },
+      prepend_args = { "--style=WebKit" },
     },
   },
   format_on_save = {
