@@ -69,6 +69,9 @@ M.base46 = {
     -- Punctuation
     ["@punctuation.bracket.python"] = { fg = "#D4D4D4" },
     ["@punctuation.delimiter.python"] = { fg = "#D4D4D4" },
+
+    -- Modules
+    ["@module.python"] = { fg = "#7CDCFE" },
   },
 }
 
