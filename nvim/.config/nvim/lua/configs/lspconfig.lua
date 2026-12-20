@@ -30,6 +30,7 @@ local servers = {
         analysis = {
           typeCheckingMode = "basic",
           useLibraryCodeForTypes = true,
+          autoImportCompletions = true,
         },
       },
     },
