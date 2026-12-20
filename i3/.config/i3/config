@@ -75,7 +75,7 @@ exec --no-startup-id nm-applet
 
 # keyboard layout switch
 # exec_always "setxkbmap -layout us,de -option 'grp:win_space_toggle'"
-exec_always --no-startup-id sleep 2 && setxkbmap -layout us,de -option 'grp:win_space_toggle'
+# exec --no-startup-id setxkbmap -model pc105 -layout us,de -option 'grp:win_space_toggle'
 
 # notifications
 exec --no-startup-id dunst
